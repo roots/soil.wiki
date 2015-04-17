@@ -6,11 +6,11 @@ add_theme_support('soil-google-analytics', 'UA-XXXXX-Y', 'wp_head'); // script w
 
 #### Dummy `ga()` Function
 
-This module will load a dummy `ga()` function for non-administrators as well as in non-`production` environments (when `WP_ENV` is defined). The function takes all arguments passed to it and logs them to the JavaScript console.
+This module will initially load a dummy `ga()` function that takes all arguments passed to it, stores them in a variable, and logs them to the JavaScript console. Then it conditionally loads `analytics.js`.
 
-You can override whether the dummy function is displayed via the `soil/dummyGA` filter.
+By default, it will only load `analytics.js` when `WP_ENV` is set to `production` (or undefined) and the current user is not an administrator.
 
 ```php
-add_filter('soil/dummyGA', '__return_true');  // Appends a dummy `ga()` function
-add_filter('soil/dummyGA', '__return_false'); // Appends H5BP's GA snippet
+add_filter('soil/loadGA', '__return_true'); // analytics.js is loaded
+add_filter('soil/loadGA', '__return_false'); // analytics.js is not loaded
 ```
